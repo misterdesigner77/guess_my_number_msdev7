@@ -1,0 +1,233 @@
+:root {
+    --cor-principal: #cb420d;
+    --cor-cinza: #d1d0d0;
+
+    --font-title: Asul, sans-serif;
+    --font-color-title: var(--cor-principal);
+    --font-text: Roboto, sans-serif;
+    --font-color-txt: var(--cor-cinza);
+
+    --shadow-light: 2px 2px 10px rgba(0, 0, 0, 0.4);
+
+}
+
+*,
+*::after,
+*::before {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 62.5%;
+    font-family: var(--font-text);
+    color: #424141;
+}
+
+body {
+    /* O left e o right deixam os elementos relativos
+    a tela, isso quebra muito rapido nas telas diferentes */
+    background: url(img/house.png) left -50rem top -10rem,
+    url(img/tree.png) right -100rem top/ cover no-repeat,
+    var(--cor-cinza) url(img/bkg.png) center -50rem / contain no-repeat;
+    background-size: 170rem;
+
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+    /* Para o proximo projeto vou uzar z-index para simular 3d e deixar
+    os elementos sobrepondo outros, vai ficar top */
+}
+
+main {
+    height: 100%;
+    position: relative;
+}
+
+.elements {
+position: relative;
+height: 100%;
+
+.birds1 {
+    position: absolute;
+    width: 10rem;
+    top: 40%;
+    left: 60%;
+}
+
+.birds2 {
+    position: absolute;
+    width: 15rem;
+    left: 20%;
+}
+}
+
+.title {
+    position: absolute;
+    left: 50%;
+    top: 12%;
+    transform: translate(-50%, -12%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .title-h1 {
+        display: block;
+        font-family: var(--font-title);
+        color: var(--font-color-title);
+        font-size: 5rem;
+    }
+
+    .subtitle {
+        display: block;
+        font-size: 2rem;
+        font-weight: 200;
+    }
+}
+
+.sun {
+    position: absolute;
+    left: 50%;
+    top: 30%;
+    transform: translate(-50%, -30%);
+
+    display: grid;
+    place-items: center;
+
+    img, p {
+        grid-area: 1/1;
+    }
+
+    img {
+        width: 20rem;
+    }
+
+    p {
+        font-size: 10rem;
+        color: white;
+    }
+}
+
+.form__toggle {
+    position: absolute;
+    left: 50%;
+    top: 55%;
+    transform: translate(-50%, -60%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+
+    p {
+        font-family: var(--font-title);
+        color: var(--cor-principal);
+        font-size: 3rem;
+    }
+
+    input {
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 5px;
+        box-shadow: var(--shadow-light);
+    }
+
+    button {
+        border: none;
+        background: var(--cor-principal);
+        
+        padding: 1rem 2rem;
+        border-radius: 5px;
+
+        font-weight: 700 ;
+        color: var(--cor-cinza);
+        cursor: pointer;
+
+        transition: 0.2s ease;
+
+        &:hover {
+            box-shadow: var(--shadow-light);
+            transform: scale(102%);
+        }
+    }
+    
+}
+
+.game__info {
+    position: absolute;
+    left: 50%;
+    top: 80%;
+    transform: translate(-50%, -80%);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background-color: white;
+    border-radius: 10px;
+    height: 10rem;
+    width: 40rem;
+    padding: 2rem;
+
+    box-shadow: var(--shadow-light);
+
+    .game__info-sun {
+        display: grid;
+        place-items: center;    
+
+        img, i {
+            grid-area: 1/1;
+        }
+
+        img{
+            width: 6rem;
+        }
+
+        i {
+            color: var(--cor-cinza);
+            font-size: 3rem;
+            z-index: 1;
+        }
+        
+        .game__info-title {
+            font-family: var(--font-title);
+            color: var(--font-color-title);
+            font-weight: 700;
+            font-size: 2rem;
+        }
+    }
+
+    .game__info-score, .game__info-highscore {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        .info_text {
+            color: var(--cor-principal);
+            font-size: 3rem;
+            font-family: var(--font-title);
+        }
+
+        .info-value {
+            color: black;
+            font-size: 3rem;
+        }
+    }
+}
+
+footer {
+    position: absolute;
+    left: 50%;
+    bottom: 5%;
+    transform: translate(-50%);
+
+    p {
+        font-size: 3rem;
+    }
+}
+
+.hidden {
+    display: none;
+}

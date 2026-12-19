@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guess my number!</title>
+    <link rel="shortcut icon" href="img/portal.ico" type="image/x-icon" />
+    <!-- fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Asul:wght@400;700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- icon -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <div class="elements">
+        <img class="birds1" src="img/birds.png" alt="Birds" />
+        <img class="birds2" src="img/birds.png" alt="Birds" />
+      </div>
+      <div class="title">
+        <h1 class="title-h1">Guess my number</h1>
+        <p class="subtitle">choose a number between 1 and 20</p>
+      </div>
+      <div class="sun">
+        <img src="img/sun.png" alt="Red Circle" />
+        <p class="sun-number">?</p>
+      </div>
+      <div class="form__toggle">
+        <p class="message">Try to guess</p>
+        <button class="restart hidden">Play again</button>
+        <form class="game__form">
+          <input
+            type="number"
+            id="guess"
+            placeholder="Enter a number..."
+            required
+          />
+          <button type="submit" class="game__form-btn">Enter</button>
+        </form>
+      </div>
+      <div class="game__info">
+        <div class="game__info-sun">
+          <i class="bi bi-activity"></i>
+          <img src="img/sun.png" alt="Red Circle" />
+          <p class="game__info-title">Game Info</p>
+        </div>
+        <div class="game__info-score">
+          <p class="info_text">score</p>
+          <p class="info-value score">0</p>
+        </div>
+        <div class="game__info-highscore">
+          <p class="info_text">highscore</p>
+          <p class="info-value highscore">0</p>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>A design by <strong>MisterDEV</strong></p>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
+'use strict'
+
+// Constants
+const RANGE = 20;
+const DEBUG = false;
+
+// Elements to variables
+const score = document.querySelector('.score');
+const highscore = document.querySelector('.highscore');
+const guess = document.querySelector('.sun-number');
+const message = document.querySelector('.message');
+const form = document.querySelector('#guess');
+const gameForm = document.querySelector('.game__form')
+const playAgain = document.querySelector('.restart')
+
+
+// Conditional
+document.querySelector('.subtitle').textContent = `choose a number
+between 0 and ${RANGE}`;
+
+// Functions
+const randomFunc = function () {
+    return Math.trunc(Math.random() * RANGE);
+} 
+
+const toggleForm = function () {
+    gameForm.classList.toggle('hidden');
+    playAgain.classList.toggle('hidden');
+    
+};
+
+const setup = function () {
+    score.textContent = Number(20);
+    message.textContent = 'Try to guess';
+    return randomFunc();
+}
+
+// Setup
+let random = setup();
+if (DEBUG) {console.log(random);};
+
+// Event Listener
+document.querySelector('.restart').addEventListener(
+    'click', function () {
+        random = setup()
+        toggleForm();
+        if (DEBUG) {console.log(random);};
+    }
+)
+
+document.querySelector('.game__form').addEventListener(
+    'submit', function (e) {
+        // no reload on button action
+        e.preventDefault();
+
+        if (score === 0) {
+            // if game over
+            message.textContent = 'Game Over!'
+            toggleForm();
+            
+        };
+        
+        // retrieve the form number
+        const number = form.value;
+
+        if (number > RANGE) {
+            message.textContent = `The range limit is ${RANGE}`
+        } else if (number == random) {
+            message.textContent = 'You guessed it!!!!';
+            guess.textContent = random;
+            toggleForm()
+
+            if (DEBUG) {
+                console.log(score.textContent)
+                console.log(highscore.textContent)
+            }
+
+            if (Number(score.textContent) > Number(highscore.textContent)) {
+                highscore.textContent = score.textContent;
+            };
+        } else if (number < random) {
+            message.textContent = 'Too low!!';
+            score.textContent--;
+        } else if (number > random) {
+            message.textContent = 'Too high!!';
+            score.textContent--
+        }
+    }
+)
+
+:root {
+    --cor-principal: #cb420d;
+    --cor-cinza: #d1d0d0;
+
+    --font-title: Asul, sans-serif;
+    --font-color-title: var(--cor-principal);
+    --font-text: Roboto, sans-serif;
+    --font-color-txt: var(--cor-cinza);
+
+    --shadow-light: 2px 2px 10px rgba(0, 0, 0, 0.4);
+
+}
+
+*,
+*::after,
+*::before {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 62.5%;
+    font-family: var(--font-text);
+    color: #424141;
+}
+
+body {
+    /* O left e o right deixam os elementos relativos
+    a tela, isso quebra muito rapido nas telas diferentes */
+    background: url(img/house.png) left -50rem top -10rem,
+    url(img/tree.png) right -100rem top/ cover no-repeat,
+    var(--cor-cinza) url(img/bkg.png) center -50rem / contain no-repeat;
+    background-size: 170rem;
+
+    height: 100vh;
+    overflow: hidden;
+    /* Para o proximo projeto vou uzar z-index para simular 3d e deixar
+    os elementos sobrepondo outros, vai ficar top */
+}
+
+main {
+    height: 100%;
+    position: relative;
+}
+
+.elements {
+position: relative;
+height: 100%;
+
+.birds1 {
+    position: absolute;
+    width: 10rem;
+    top: 40%;
+    left: 60%;
+}
+
+.birds2 {
+    position: absolute;
+    width: 15rem;
+    left: 20%;
+}
+}
+
+.title {
+    position: absolute;
+    left: 50%;
+    top: 12%;
+    transform: translate(-50%, -12%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .title-h1 {
+        display: block;
+        font-family: var(--font-title);
+        color: var(--font-color-title);
+        font-size: 5rem;
+    }
+
+    .subtitle {
+        display: block;
+        font-size: 2rem;
+        font-weight: 200;
+    }
+}
+
+.sun {
+    position: absolute;
+    left: 50%;
+    top: 30%;
+    transform: translate(-50%, -30%);
+
+    display: grid;
+    place-items: center;
+
+    img, p {
+        grid-area: 1/1;
+    }
+
+    img {
+        width: 20rem;
+    }
+
+    p {
+        font-size: 10rem;
+        color: var(--cor-cinza);
+    }
+}
+
+.form__toggle {
+    position: absolute;
+    left: 50%;
+    top: 55%;
+    transform: translate(-50%, -60%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+
+    p {
+        font-family: var(--font-title);
+        color: var(--cor-principal);
+        font-size: 3rem;
+    }
+
+    input {
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 5px;
+        box-shadow: var(--shadow-light);
+    }
+
+    button {
+        border: none;
+        background: var(--cor-principal);
+        
+        padding: 1rem 2rem;
+        border-radius: 5px;
+
+        font-weight: 700 ;
+        color: var(--cor-cinza);
+        cursor: pointer;
+
+        transition: 0.2s ease;
+
+        &:hover {
+            box-shadow: var(--shadow-light);
+            transform: scale(102%);
+        }
+    }
+    
+}
+
+.game__info {
+    position: absolute;
+    left: 50%;
+    top: 80%;
+    transform: translate(-50%, -80%);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background-color: white;
+    border-radius: 10px;
+    height: 10rem;
+    width: 40rem;
+    padding: 2rem;
+
+    box-shadow: var(--shadow-light);
+
+    .game__info-sun {
+        display: grid;
+        place-items: center;    
+
+        img, i {
+            grid-area: 1/1;
+        }
+
+        img{
+            width: 6rem;
+        }
+
+        i {
+            color: var(--cor-cinza);
+            font-size: 3rem;
+            z-index: 1;
+        }
+        
+        .game__info-title {
+            font-family: var(--font-title);
+            color: var(--font-color-title);
+            font-weight: 700;
+            font-size: 2rem;
+        }
+    }
+
+    .game__info-score, .game__info-highscore {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        .info_text {
+            color: var(--cor-principal);
+            font-size: 3rem;
+            font-family: var(--font-title);
+        }
+
+        .info-value {
+            color: black;
+            font-size: 3rem;
+        }
+    }
+}
+
+.hidden {
+    display: none;
+}

@@ -21,12 +21,51 @@
   </head>
   <body>
     <main>
-      <h1 class="title">Guess my number</h1>
-      <p class="subtitle">choose a number between 1 and 20</p>
+      <div class="elements">
+        <img class="birds1" src="img/birds.png" alt="Birds" />
+        <img class="birds2" src="img/birds.png" alt="Birds" />
+      </div>
+      <div class="title">
+        <h1 class="title-h1">Guess my number</h1>
+        <p class="subtitle">choose a number between 1 and 20</p>
+      </div>
+      <div class="sun">
+        <img src="img/sun.png" alt="Red Circle" />
+        <p class="sun-number">?</p>
+      </div>
+      <div class="form__toggle">
+        <p class="message">Try to guess</p>
+        <button class="restart hidden">Play again</button>
+        <form class="game__form">
+          <input
+            type="number"
+            id="guess"
+            placeholder="Enter a number..."
+            required
+          />
+          <button type="submit" class="game__form-btn">Enter</button>
+        </form>
+      </div>
+      <div class="game__info">
+        <div class="game__info-sun">
+          <i class="bi bi-activity"></i>
+          <img src="img/sun.png" alt="Red Circle" />
+          <p class="game__info-title">Game Info</p>
+        </div>
+        <div class="game__info-score">
+          <p class="info_text">score</p>
+          <p class="info-value score">0</p>
+        </div>
+        <div class="game__info-highscore">
+          <p class="info_text">highscore</p>
+          <p class="info-value highscore">0</p>
+        </div>
+      </div>
     </main>
+
     <footer>
       <p>A design by <strong>MisterDEV</strong></p>
     </footer>
-    <script></script>
+    <script src="script.js"></script>
   </body>
 </html>
